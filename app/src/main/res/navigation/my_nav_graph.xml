@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/my_nav_graph"
+    app:startDestination="@id/main_home">
+
+    <fragment
+        android:id="@+id/main_home"
+        android:name="com.play.offlinefirstanime.ui.fragments.HomeFragment"
+        android:label="HomeFragment" >
+        <action
+            android:id="@+id/action_homeFragment_to_bookmarksFragment"
+            app:destination="@id/main_bookmarked" />
+        <action
+            android:id="@+id/action_main_home_to_animeDetailFragment"
+            app:destination="@id/animeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/main_bookmarked"
+        android:name="com.play.offlinefirstanime.ui.fragments.BookmarksFragment"
+        android:label="BookmarksFragment" >
+        <action
+            android:id="@+id/action_bookmarksFragment_to_homeFragment"
+            app:destination="@id/main_home" />
+        <action
+            android:id="@+id/action_main_bookmarked_to_animeDetailFragment2"
+            app:destination="@id/animeDetailFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/animeDetailFragment"
+        android:name="com.play.offlinefirstanime.ui.fragments.AnimeDetailFragment"
+        android:label="fragment_anime_detail"
+        tools:layout="@layout/fragment_anime_detail" >
+        <action
+            android:id="@+id/action_animeDetailFragment_to_main_bookmarked"
+            app:destination="@id/main_bookmarked" />
+        <action
+            android:id="@+id/action_animeDetailFragment_to_main_home"
+            app:destination="@id/main_home" />
+        <argument
+            android:name="animeId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+</navigation>
