@@ -13,7 +13,7 @@
             android:id="@+id/action_homeFragment_to_bookmarksFragment"
             app:destination="@id/main_bookmarked" />
         <action
-            android:id="@+id/action_main_home_to_animeDetailFragment"
+            android:id="@+id/action_home_to_animeDetailFragment"
             app:destination="@id/animeDetailFragment" />
     </fragment>
 
@@ -42,9 +42,8 @@
             android:id="@+id/action_animeDetailFragment_to_main_home"
             app:destination="@id/main_home" />
         <argument
-            android:name="animeId"
-            app:argType="integer"
-            android:defaultValue="0" />
+            android:name="animePreview"
+            app:argType="com.play.offlinefirstanime.model.AnimeContents" />
     </fragment>
 
 </navigation>

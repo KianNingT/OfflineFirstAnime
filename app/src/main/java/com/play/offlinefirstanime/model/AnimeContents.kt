@@ -1,9 +1,12 @@
 package com.play.offlinefirstanime.model
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class AnimeContents(
-    @SerializedName("title")
+    @SerializedName("title", alternate = ["Title"])
     val oriTitle: String?,
     @SerializedName("title_english")
     val englishTitle: String?,
@@ -13,7 +16,7 @@ data class AnimeContents(
     val isBookmarked: Boolean = false
 
 
-) {
+): Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -21,4 +24,5 @@ data class AnimeContents(
         return animeId == other.animeId &&
                 isBookmarked == other.isBookmarked
     }
+
 }

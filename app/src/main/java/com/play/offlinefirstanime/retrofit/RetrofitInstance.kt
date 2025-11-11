@@ -11,15 +11,16 @@ object RetrofitInstance {
 
     fun getInstance(): Retrofit {
 
-        //Add HTTP Logging Interceptor
         val client = OkHttpClient()
-        val interceptor = HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
-        val clientBuilder: OkHttpClient.Builder = client.newBuilder().addInterceptor(interceptor)
-
+        val okHttpLoggingInterceptor = HttpLoggingInterceptor()
+            .setLevel(HttpLoggingInterceptor.Level.BODY)
+        val clientBuilder: OkHttpClient.Builder = client
+            .newBuilder()
+            .addInterceptor(okHttpLoggingInterceptor)
 
         return Retrofit.Builder().baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
-            .client(clientBuilder.build()) //for http logging interceptor
+            .client(clientBuilder.build())
             .build()
     }
 }

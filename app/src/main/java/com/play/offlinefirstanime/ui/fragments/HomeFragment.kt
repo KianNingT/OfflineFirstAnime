@@ -11,15 +11,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.play.offlinefirstanime.AnimeApplication
 import com.play.offlinefirstanime.model.AnimeContents
 import com.play.offlinefirstanime.viewmodel.tool.GenericViewModelFactory
 import com.play.offlinefirstanime.ui.component.MainAnimeAdapter
-import com.play.offlinefirstanime.repo.MainRepoImplementation
 import com.play.offlinefirstanime.viewmodel.HomeViewModel
 import com.play.offlinefirstanime.R
-import com.play.offlinefirstanime.database.dao.AnimeDao_Impl
 import com.play.offlinefirstanime.util.Resource
 import com.play.offlinefirstanime.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
@@ -65,8 +64,9 @@ class HomeFragment: Fragment() {
     private fun setupInitialAdapter() {
         animeAdapter = MainAnimeAdapter(
             arrayListOf<AnimeContents>(),
-            onItemClick = {
-                //TODO navigate into item detail
+            onItemClick = { anime ->
+                val action = HomeFragmentDirections.actionHomeToAnimeDetailFragment(anime)
+                findNavController().navigate(action)
             },
             onBookmarkClick = { anime ->
                 homeViewModel.addOrRemoveBookmark(anime)

@@ -11,6 +11,7 @@ import com.play.offlinefirstanime.util.Resource
 import com.play.offlinefirstanime.retrofit.RetrofitInstance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -32,12 +33,16 @@ class MainRepoImplementation(
                         emit(Resource.Failure(Exception("Failed because result body is null")))
                     }
                 }
+
                 false -> {
                     emit(Resource.Failure(Exception("Failed with message: ${result.errorBody()}")))
                 }
             }
+        }.catch {
+            emit(Resource.Failure(Exception("exception caught")))
         }.flowOn(Dispatchers.IO)
     }
+
 
     override suspend fun bookmarkAnime(animeToAdd: AnimeContents) {
         val animeEntity = AnimeEntity(
@@ -56,12 +61,14 @@ class MainRepoImplementation(
 
     override fun retrieveBookmarkedAnime(): Flow<List<AnimeEntity>> {
         Log.d("test", "addOrRemoveBookmark: trigger flow of retrieve bookmarked anime")
+        //room automatically makes this function reactive with flow without having to specifically write .emit()
+        //so that whoever is subscribed to this flow will immediately received the latest status
         return animeDao.getBookmarkedAnime().flowOn(Dispatchers.IO)
     }
 
 
-    override fun retrieveCombinedApiAndBookmarkedAnime(): Flow<Resource<List<AnimeContents>>> =
-        combine(
+    override fun retrieveCombinedApiAndBookmarkedAnime(): Flow<Resource<List<AnimeContents>>> {
+        return combine(
             retrieveMainAnimeList(), // Flow<Resource<MainAnimeResponse>>
             retrieveBookmarkedAnime() // Flow<List<AnimeEntity>>
         ) { apiResult, bookmarkedList ->
@@ -73,8 +80,8 @@ class MainRepoImplementation(
                     val bookmarkedIds = bookmarkedList.map { it.animeId }.toSet()
 
                     /*create a new list of anime.
-                    create new anime object by using .copy() and mark anime as isBookmarked if it's in bookmark set
-                    if not, then just remain as false. list remain same size, just mark as true if in set.*/
+                      create new anime object by using .copy() and mark anime as isBookmarked if it's in bookmark set
+                      if not, then just remain as false. list remain same size, just mark as true if in set.*/
                     val mergedList = apiResult.result.data.map { anime ->
                         anime.copy(isBookmarked = anime.animeId in bookmarkedIds)
                     }
@@ -89,6 +96,6 @@ class MainRepoImplementation(
                 is Resource.Loading -> Resource.Loading
             }
         }.flowOn(Dispatchers.IO)
-
+    }
 
 }

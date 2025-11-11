@@ -5,8 +5,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.navArgs
 import com.play.offlinefirstanime.R
 import com.play.offlinefirstanime.databinding.FragmentAnimeDetailBinding
+import com.play.offlinefirstanime.model.AnimeContents
 
 
 class AnimeDetailFragment : Fragment() {
@@ -14,14 +16,10 @@ class AnimeDetailFragment : Fragment() {
     private var _binding: FragmentAnimeDetailBinding? = null
     private val binding get() = _binding!!
 
+    private val args: AnimeDetailFragmentArgs by navArgs()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-
-
-        arguments?.let {
-
-        }
     }
 
     override fun onCreateView(
@@ -34,5 +32,12 @@ class AnimeDetailFragment : Fragment() {
 
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
+        val anime = args.animePreview
+        binding.tvAnimeName.text = anime.englishTitle ?: anime.oriTitle
+        binding.tvBookmarked.text = anime.isBookmarked.toString()
+
+    }
 }
