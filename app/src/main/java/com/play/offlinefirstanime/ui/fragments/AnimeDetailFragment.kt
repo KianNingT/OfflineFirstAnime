@@ -6,10 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import com.play.offlinefirstanime.R
 import com.play.offlinefirstanime.databinding.FragmentAnimeDetailBinding
-import com.play.offlinefirstanime.model.AnimeContents
-
 
 class AnimeDetailFragment : Fragment() {
 

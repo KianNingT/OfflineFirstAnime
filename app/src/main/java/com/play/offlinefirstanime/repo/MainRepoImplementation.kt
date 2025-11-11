@@ -1,14 +1,12 @@
 package com.play.offlinefirstanime.repo
 
 import android.util.Log
-import com.play.offlinefirstanime.R
 import com.play.offlinefirstanime.api.ApiInterface
 import com.play.offlinefirstanime.database.dao.AnimeDao
 import com.play.offlinefirstanime.database.entity.AnimeEntity
 import com.play.offlinefirstanime.model.AnimeContents
 import com.play.offlinefirstanime.responsemodel.MainAnimeResponse
 import com.play.offlinefirstanime.util.Resource
-import com.play.offlinefirstanime.retrofit.RetrofitInstance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
